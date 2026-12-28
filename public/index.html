@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Descubra sua história no TikTok com uma retrospectiva personalizada.">
+<title>TikTok Wrapped — Sua vida em retrospectiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="background-effects" aria-hidden="true">
+  <div class="glow glow-purple"></div>
+  <div class="glow glow-pink"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<header class="header">
+  <a href="#inicio" class="logo" aria-label="TikTok Wrapped - Página inicial">
+    <span class="logo-icon"><i data-lucide="audio-lines"></i></span>
+    <span>TIKTOK<span class="logo-highlight"> WRAPPED</span></span>
+  </a>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#privacidade">Privacidade</a>
+  </nav>
+  <a href="#criar" class="header-button">Começar <i data-lucide="arrow-up-right"></i></a>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow"><span class="status-dot"></span> SUA RETROSPECTIVA COMEÇA AQUI</div>
+      <h1>Sua vida no TikTok, <span class="gradient-text">em retrospectiva.</span></h1>
+      <p class="hero-description">As pessoas, os vídeos, as conversas e os momentos que fizeram parte da sua história. Descubra tudo em uma experiência única.</p>
+      <div class="hero-actions">
+        <a href="#criar" class="primary-button">Criar minha retrospectiva <i data-lucide="arrow-right"></i></a>
+        <a href="#como-funciona" class="secondary-button">Descobrir como funciona</a>
+      </div>
+      <div class="hero-note"><i data-lucide="shield-check"></i> Seus dados são analisados com privacidade.</div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-card visual-card-main">
+        <div class="visual-top"><span>YOUR TIKTOK YEAR</span><i data-lucide="sparkles"></i></div>
+        <div class="visual-center">
+          <div class="visual-number">∞</div>
+          <h2>Momentos<br>que ficaram.</h2>
+          <p>Uma história, milhares de interações.</p>
+        </div>
+        <div class="visual-bottom"><span>YOUR STORY</span><span>2026 EDITION ✦</span></div>
+      </div>
+      <div class="floating-card floating-card-top">
+        <i data-lucide="heart"></i>
+        <div><strong>Suas conexões</strong><span>Quem esteve presente</span></div>
+      </div>
+      <div class="floating-card floating-card-bottom">
+        <i data-lucide="trending-up"></i>
+        <div><strong>Seus momentos</strong><span>Uma retrospectiva única</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="create-section" id="criar">
+    <div class="section-heading">
+      <span class="section-tag">01 — SUA RETROSPECTIVA</span>
+      <h2>Vamos descobrir sua história?</h2>
+      <p>Comece informando seu perfil e escolhendo o período.</p>
+    </div>
+    <div class="create-card">
+      <form id="profile-form">
+        <div class="field-group">
+          <label for="username">Nome de usuário</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">@</span>
+            <input type="text" id="username" name="username" placeholder="seuusuario" autocomplete="off" maxlength="50">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="profile-link">Link do perfil <span class="optional-label">OPCIONAL</span></label>
+          <div class="input-wrapper">
+            <i data-lucide="link"></i>
+            <input type="url" id="profile-link" name="profile-link" placeholder="https://www.tiktok.com/@seuusuario">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="period">Período da retrospectiva</label>
+          <div class="select-wrapper">
+            <select id="period" name="period">
+              <option value="2026">Ano de 2026</option>
+              <option value="2025">Ano de 2025</option>
+              <option value="2024">Ano de 2024</option>
+              <option value="all">Todo o histórico disponível</option>
+            </select>
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <button type="button" id="create-button" class="primary-button full-button">Criar minha retrospectiva <i data-lucide="arrow-right"></i></button>
+      </form>
+
+      <div class="form-divider"><span>OU</span></div>
+
+      <div class="upload-area">
+        <div class="upload-icon"><i data-lucide="file-up"></i></div>
+        <h3>Importe seus dados oficiais</h3>
+        <p>Envie o arquivo de dados que você solicitou diretamente ao TikTok.</p>
+        <label for="data-file" class="upload-button"><i data-lucide="upload"></i> Selecionar arquivo</label>
+        <input type="file" id="data-file" name="data-file" accept=".json,.zip,application/json,application/zip" hidden>
+        <span class="file-info" id="file-info" role="status" aria-live="polite">Formatos aceitos: JSON e ZIP</span>
+      </div>
+
+      <div class="demo-area">
+        <button type="button" id="demo-button" class="demo-button"><i data-lucide="play-circle"></i> Experimentar demonstração</button>
+        <span>Utiliza dados fictícios, identificados como demonstração.</span>
+      </div>
+
+      <div id="app-message" class="app-message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="how-section" id="como-funciona">
+    <div class="section-heading">
+      <span class="section-tag">02 — COMO FUNCIONA</span>
+      <h2>Três passos. Uma história inteira.</h2>
+      <p>Simples de começar e divertido de descobrir.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">01</span>
+        <div class="step-icon"><i data-lucide="download"></i></div>
+        <h3>Exporte seus dados</h3>
+        <p>Solicite uma cópia das informações disponíveis na sua conta diretamente pelo TikTok.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">02</span>
+        <div class="step-icon"><i data-lucide="file-json"></i></div>
+        <h3>Importe seu arquivo</h3>
+        <p>Envie seu arquivo JSON ou ZIP para que possamos identificar os dados disponíveis.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">03</span>
+        <div class="step-icon"><i data-lucide="party-popper"></i></div>
+        <h3>Descubra sua história</h3>
+        <p>Explore estatísticas, rankings e momentos importantes da sua retrospectiva.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="privacy-section" id="privacidade">
+    <div class="privacy-card">
+      <div class="privacy-icon"><i data-lucide="shield-check"></i></div>
+      <div>
+        <span class="section-tag">SUA PRIVACIDADE IMPORTA</span>
+        <h2>Seus dados são seus.</h2>
+        <p>Não solicitamos sua senha do TikTok, cookies ou credenciais. A análise dos arquivos será realizada localmente no navegador sempre que possível.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#inicio" class="logo">
+    <span class="logo-icon"><i data-lucide="audio-lines"></i></span>
+    <span>TIKTOK<span class="logo-highlight"> WRAPPED</span></span>
+  </a>
+  <p>Uma retrospectiva da sua história digital.</p>
+  <span class="footer-copy">Projeto independente, sem afiliação oficial ao TikTok.</span>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  window.addEventListener("load", function () {
+    if (window.lucide) window.lucide.createIcons();
+  });
+</script>
+</body>
+</html>
